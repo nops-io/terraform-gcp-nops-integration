@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.5.0] - 2026-12-10
+
+### Added
+
+- **Organization-level IAM role `roles/monitoring.viewer`** (`organization_iam.tf`, recommended) - Lets nOps read Vertex AI Provisioned Throughput utilization (`monitoring.timeSeries.list`), which billing data alone cannot show. Granted with the other organization-level roles when `grant_nops_iam_roles` is true. nOps only warns if this role is missing; it never fails the integration check.
+- **`nops_iam_roles_granted` output** - Now includes `roles/monitoring.viewer`
+
 ## [3.4.0] - 2026-07-13
 
 ### Added

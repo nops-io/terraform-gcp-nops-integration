@@ -24,7 +24,8 @@ output "nops_iam_roles_granted" {
   value = var.grant_nops_iam_roles && var.nops_service_account_email != "" ? [
     "roles/browser",
     "roles/recommender.viewer",
-    "roles/compute.viewer"
+    "roles/compute.viewer",
+    "roles/monitoring.viewer"
   ] : []
 }
 

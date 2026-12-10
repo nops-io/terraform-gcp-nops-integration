@@ -27,6 +27,8 @@ provider "google" {
 #
 # All IAM roles are automatically granted (defaults to true):
 # - Organization-level IAM roles (requires nops_service_account_email)
+#   (roles/browser, roles/recommender.viewer, roles/compute.viewer, and the
+#   recommended roles/monitoring.viewer for Vertex AI Provisioned Throughput utilization)
 # - Billing account-level IAM roles (one per entry in billing_accounts)
 # - Project-level IAM roles (per distinct billing_export_project_id)
 # - BigQuery dataset-level IAM roles (per dataset in billing_accounts)

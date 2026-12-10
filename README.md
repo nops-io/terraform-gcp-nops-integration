@@ -103,6 +103,8 @@ provider "google" {
 #
 # All IAM roles are automatically granted (defaults to true):
 # - Organization-level IAM roles (requires nops_service_account_email)
+#   (roles/browser, roles/recommender.viewer, roles/compute.viewer, and the
+#   recommended roles/monitoring.viewer for Vertex AI Provisioned Throughput utilization)
 # - Billing account-level IAM roles (one per entry in billing_accounts)
 # - Project-level IAM roles (per distinct billing_export_project_id)
 # - BigQuery dataset-level IAM roles (per dataset in billing_accounts)
@@ -199,6 +201,7 @@ That's it! With organization ID, nOps service account email, and at least one bi
 - `roles/browser` - To enumerate projects and folders
 - `roles/recommender.viewer` - To read cost recommendations (e.g., rightsizing, idle resources)
 - `roles/compute.viewer` - To read Compute Engine data (CUDs, instances, regions)
+- `roles/monitoring.viewer` (recommended) - Read Vertex AI Provisioned Throughput utilization (`monitoring.timeSeries.list`). nOps only warns if this role is missing; it never fails the integration check.
 
 **Billing Account-Level IAM Roles Granted (automatically, default: true):**
 - `roles/billing.viewer` - To view billing information for cost analysis
